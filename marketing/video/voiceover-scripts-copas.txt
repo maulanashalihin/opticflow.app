@@ -1,0 +1,153 @@
+===========================================
+OPTICFLOW VIDEO DEMO - VOICE OVER SCRIPTS
+===========================================
+IMPROVED VERSION - Conversational & Natural
+Generated for: https://elevenlabs.io
+
+===========================================
+RECOMMENDED SETTINGS
+===========================================
+
+Voice: Domi (female, warm & friendly)
+       OR Josh (male, confident)
+
+Model: Eleven Multilingual v2
+
+Stability: 35% (lower = more expressive)
+Similarity Boost: 75%
+Style Exaggeration: 20-25%
+Speaker Boost: ON
+
+TIPS:
+- Generate per paragraph (jangan sekaligus)
+- Preview dulu 1-2 kalimat
+- Download per segment, gabung di CapCut
+- Background music: 20-25% volume
+
+===========================================
+SCRIPT 1: 60-SECOND HERO DEMO (FULL VERSION)
+===========================================
+Purpose: Landing page, YouTube, TikTok utama
+Duration: ~60 detik
+Words: ~150 words
+
+-------------------------------------------
+VOICE OVER SCRIPT (Copy ini ke ElevenLabs)
+-------------------------------------------
+
+Masih pakai buku catat? Pindah ke digital aja!
+
+Ngurus stok lensa, resep pasien, dan tracking lab... masih manual? Ribet kan?
+
+Nah, OpticFlow solusinya!
+
+Cari pasien tuh gampang banget... Cukup ketik nama, langsung muncul dalam 1 detik!
+
+Terus input resep... S P H, C Y L, A X I S, P D — lengkap! Copy ke OS juga otomatis. Terus pilih frame dan lensa... semuanya dari satu layar aja, nggak perlu pindah-pindah!
+
+Mau bayar D P atau lunas? Tinggal pilih aja! Ada sisa tagihan? Otomatis muncul, loh!
+
+Order langsung masuk ke tracking lab... Pasien bisa cek status sendiri dari HP, nggak perlu nanya-nanya lagi!
+
+Dashboard kasir? Omset hari ini langsung kelihatan... Stok yang hampir habis juga ada alert-nya, semua real-time!
+
+Pasien cek status kacamata langsung dari HP... Tinggal klik link, status langsung muncul!
+
+Kasir... Stok... Resep... Lab... Dashboard... Semua dalam satu aplikasi!
+
+Mulai gratis 14 hari! Bayar transfer bank, nggak ada auto-debit. Cancel kapan aja bisa!
+
+OpticFlow — Solusi optik modern!
+
+
+===========================================
+SCRIPT 2: 30-SECOND CUT (WA / IG STORY)
+===========================================
+Purpose: WhatsApp outreach, IG Story, FB Ads
+Duration: ~30 detik
+Words: ~75 words
+
+-------------------------------------------
+VOICE OVER SCRIPT (Copy ini ke ElevenLabs)
+-------------------------------------------
+
+Ngurus optik masih manual? Pindah ke OpticFlow aja!
+
+Cari pasien tuh gampang... Ketik nama, langsung muncul dalam 1 detik!
+
+Input resep lengkap — S P H, C Y L, A X I S, P D! Terus pilih frame dan lensa... semuanya dari satu layar!
+
+Mau bayar D P atau lunas? Tinggal pilih! Sisa tagihan? Otomatis muncul!
+
+Order langsung masuk tracking lab... Pasien cek status dari HP, nggak perlu nanya lagi!
+
+Gratis 14 hari! Transfer bank, nggak ada auto-debit. OpticFlow!
+
+
+===========================================
+SCRIPT 3: 15-SECOND HOOK (TIKTOK REELS)
+===========================================
+Purpose: TikTok, IG Reels, YouTube Shorts
+Duration: ~15 detik
+Words: ~30 words
+
+-------------------------------------------
+VOICE OVER SCRIPT (Copy ini ke ElevenLabs)
+-------------------------------------------
+
+Ngurus optik masih manual? Bro, ketinggalan zaman!
+
+Input resep cuma 10 detik! Tracking lab cuma 1 klik!
+
+Gratis 14 hari! opticflow.app!
+
+
+===========================================
+BONUS: ALTERNATIVE VERSIONS
+===========================================
+
+--- 30s Version B (More Friendly) ---
+
+Eh, ngurus optik masih manual? Yuk pindah ke OpticFlow!
+
+Gampang banget... Cari pasien 1 detik, input resep lengkap, bayar DP atau lunas — semua gampang!
+
+Coba gratis 14 hari aja! opticflow.app!
+
+
+--- 15s Version B (Question Hook) ---
+
+Ngurus optik masih ribet? Pake OpticFlow aja!
+
+10 detik input resep! 1 klik tracking lab!
+
+Gratis 14 hari! opticflow.app!
+
+
+--- 15s Version C (FOMO Hook) ---
+
+Optik lain udah pake OpticFlow! Lo masih manual?
+
+Cepat banget — 10 detik input, 1 klik tracking!
+
+Gratis 14 hari! opticflow.app!
+
+
+===========================================
+END OF SCRIPTS
+===========================================
+
+NEXT STEPS:
+
+1. Buka https://elevenlabs.io
+2. Sign up / Login
+3. Pilih voice: Domi atau Josh
+4. Model: Eleven Multilingual v2
+5. Adjust settings (stability 35%, dsb)
+6. Copy script dari atas, paste ke ElevenLabs
+7. Generate → Preview → Download MP3
+8. Import ke CapCut / video editor
+9. Sync dengan screen recordings
+10. Export & upload!
+
+Good luck! 🎬

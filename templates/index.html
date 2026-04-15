@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>{{.Title}}</title>
+        <meta
+            name="description"
+            content="OpticFlow — POS Optik Modern. Fokus Jualan Lensa, Bukan Pusing Ngurus Stok."
+        />
+        <link rel="icon" href="/public/favicon.png" />
+
+        {{if .ViteServerURL}}
+        <script type="module" src="{{.ViteServerURL}}/@vite/client"></script>
+        <link rel="stylesheet" href="{{.ViteServerURL}}/src/app.css" />
+        {{else}}
+        <link rel="stylesheet" href="{{.MainCSS}}" />
+        {{end}}
+
+        <link
+            href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+            rel="stylesheet"
+        />
+
+        <style>
+            html {
+                scroll-behavior: smooth;
+            }
+
+            body {
+                font-family: 'Plus Jakarta Sans', sans-serif;
+            }
+
+            @keyframes float {
+                0%, 100% { transform: translateY(0px); }
+                50% { transform: translateY(-10px); }
+            }
+
+            @keyframes shimmer {
+                0% { background-position: -1000px 0; }
+                100% { background-position: 1000px 0; }
+            }
+
+            .animate-float {
+                animation: float 6s ease-in-out infinite;
+            }
+
+            .animate-float-delayed {
+                animation: float 6s ease-in-out infinite;
+                animation-delay: 3s;
+            }
+
+            .shimmer {
+                background: linear-gradient(90deg, #14b8a6 0%, #2dd4bf 50%, #14b8a6 100%);
+                background-size: 1000px 100%;
+                animation: shimmer 3s infinite linear;
+            }
+
+            .gradient-text {
+                background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+            }
+
+            .gradient-text-amber {
+                background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+            }
+
+            .glass-nav {
+                background: rgba(255, 255, 255, 0.9);
+                backdrop-filter: blur(20px);
+                border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+            }
+
+            .card-shadow {
+                box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.02),
+                            0 2px 4px -1px rgba(15, 23, 42, 0.02),
+                            0 0 0 1px rgba(148, 163, 184, 0.05);
+            }
+
+            .card-shadow-hover:hover {
+                box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.05),
+                            0 10px 10px -5px rgba(15, 23, 42, 0.02),
+                            0 0 0 1px rgba(20, 184, 166, 0.2);
+                transform: translateY(-4px);
+            }
+
+            .btn-primary {
+                background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%);
+                transition: all 0.3s ease;
+            }
+
+            .btn-primary:hover {
+                box-shadow: 0 10px 25px -5px rgba(20, 184, 166, 0.4);
+                transform: translateY(-2px);
+            }
+        </style>
+    </head>
+    <body class="bg-slate-50 text-slate-800 overflow-x-hidden">
+        
+        
+        <nav class="glass-nav fixed top-0 left-0 right-0 z-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-16">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 bg-gradient-to-br from-teal-500 to-teal-600 rounded-lg flex items-center justify-center shadow-lg shadow-teal-500/20">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                            </svg>
+                        </div>
+                        <span class="text-xl font-bold text-slate-900 tracking-tight">OpticFlow</span>
+                    </div>
+
+                    <div class="hidden md:flex items-center gap-8">
+                        <a href="#features" class="text-slate-600 hover:text-teal-600 transition-colors font-medium text-sm">Fitur</a>
+                        <a href="#pricing" class="text-slate-600 hover:text-teal-600 transition-colors font-medium text-sm">Harga</a>
+                        <a href="#testimonials" class="text-slate-600 hover:text-teal-600 transition-colors font-medium text-sm">Testimoni</a>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <a href="/login" class="px-4 py-2 text-slate-600 hover:text-teal-600 font-semibold text-sm transition-colors">
+                            Login
+                        </a>
+                        <a href="/register" class="btn-primary px-5 py-2.5 text-white font-semibold text-sm rounded-lg">
+                            Coba Gratis
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section (ATTENTION) -->
+        <section class="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden bg-gradient-to-br from-slate-50 via-white to-teal-50/30">
+            <div class="absolute inset-0 overflow-hidden pointer-events-none">
+                <div class="absolute -top-40 -right-40 w-96 h-96 bg-teal-100/50 rounded-full blur-3xl animate-float"></div>
+                <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-amber-50/50 rounded-full blur-3xl animate-float-delayed"></div>
+            </div>
+
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-4xl mx-auto">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 bg-white rounded-full card-shadow mb-8">
+                        <span class="w-2 h-2 bg-teal-500 rounded-full animate-pulse"></span>
+                        <span class="text-sm font-semibold text-slate-600">Khusus Toko Optik Indonesia</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-slate-900 leading-tight tracking-tight mb-6">
+                        Fokus Jualan Lensa,<br>
+                        <span class="gradient-text">Bukan Pusing Ngurus Stok</span>
+                    </h1>
+
+                    <p class="text-lg md:text-xl text-slate-600 leading-relaxed mb-10 max-w-2xl mx-auto">
+                        Sistem POS & Manajemen Optik paling lengkap. Kelola resep, lacak lab, pantau stok lensa & frame dalam satu platform modern yang <strong class="text-slate-900">cepat seperti kilat</strong>.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+                        <a href="/register" class="btn-primary w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 text-white font-bold text-lg rounded-xl">
+                            Mulai Gratis 14 Hari
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                            </svg>
+                        </a>
+                        <a href="/login" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-white text-slate-700 font-bold text-lg rounded-xl card-shadow hover:bg-slate-50 transition-all">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            Demo Interaktif
+                        </a>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-center gap-6 text-sm text-slate-500">
+                        <div class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-teal-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            Tanpa kartu kredit
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-teal-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            Setup 5 menit
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-teal-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            Batal kapan saja
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Problem Section (INTEREST - Agitate Pain Points) -->
+        <section class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
+                        Masih Pakai Cara Lama?
+                    </h2>
+                    <p class="text-lg text-slate-600 max-w-2xl mx-auto">
+                        Banyak pemilik optik kehilangan waktu & uang karena sistem yang tidak dirancang untuk bisnis optik.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-red-50 rounded-2xl p-8 border border-red-100">
+                        <div class="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Stok Lensa Berantakan</h3>
+                        <p class="text-slate-600">Ribuan kombinasi SPH, CYL, Axis bikin pusing. Sering kehabisan stok atau kelebihan stok tanpa sadar.</p>
+                    </div>
+
+                    <div class="bg-red-50 rounded-2xl p-8 border border-red-100">
+                        <div class="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Resep Pasien Hilang</h3>
+                        <p class="text-slate-600">Kartu resep kertas mudah hilang. Pasien kembali tapi riwayat resep tidak ada. Tidak profesional!</p>
+                    </div>
+
+                    <div class="bg-red-50 rounded-2xl p-8 border border-red-100">
+                        <div class="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Lab Tracking Manual</h3>
+                        <p class="text-slate-600">Catat progress order di buku atau WhatsApp. Pasien tanya terus "Sudah jadi belum?" — melelahkan!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section (INTEREST - Solution) -->
+        <section id="features" class="py-20 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
+                        Dibuat <span class="gradient-text">Khusus</span> untuk Bisnis Optik
+                    </h2>
+                    <p class="text-lg text-slate-600 max-w-2xl mx-auto">
+                        Fitur yang benar-benar Anda butuhkan, tanpa fitur berlebihan yang hanya membingungkan.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    
+                    <div class="bg-white rounded-2xl p-8 card-shadow card-shadow-hover transition-all duration-300">
+                        <div class="w-12 h-12 bg-gradient-to-br from-teal-500 to-teal-600 rounded-xl flex items-center justify-center mb-6 shadow-lg shadow-teal-500/20">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 36v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">POS Super Cepat</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            Proses transaksi dalam hitungan detik. Input resep, pilih frame & lensa, cetak struk — semua dalam satu layar tanpa ribet.
+                        </p>
+                    </div>
+
+                    
+                    <div class="bg-white rounded-2xl p-8 card-shadow card-shadow-hover transition-all duration-300">
+                        <div class="w-12 h-12 bg-gradient-to-br from-amber-500 to-amber-600 rounded-xl flex items-center justify-center mb-6 shadow-lg shadow-amber-500/20">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Matriks Lensa Pintar</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            Stok lensa berdasarkan power, cylinder, axis, coating & brand. Lihat ketersediaan real-time, hindari overstock & stockout.
+                        </p>
+                    </div>
+
+                    
+                    <div class="bg-white rounded-2xl p-8 card-shadow card-shadow-hover transition-all duration-300">
+                        <div class="w-12 h-12 bg-gradient-to-br from-teal-400 to-teal-500 rounded-xl flex items-center justify-center mb-6 shadow-lg shadow-teal-500/20">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Status Lab Real-time</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            Lacak progress order lensa dari lab: Processing, Edging, QC, Ready. Notifikasi otomatis saat order siap diambil customer.
+                        </p>
+                    </div>
+
+                    
+                    <div class="bg-white rounded-2xl p-8 card-shadow card-shadow-hover transition-all duration-300">
+                        <div class="w-12 h-12 bg-gradient-to-br from-amber-400 to-amber-500 rounded-xl flex items-center justify-center mb-6 shadow-lg shadow-amber-500/20">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Riwayat Resep Digital</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            Simpan riwayat resep customer lengkap dengan tanggal, PD, ADD. Akses cepat saat customer kembali untuk order berikutnya.
+                        </p>
+                    </div>
+
+                    
+                    <div class="bg-white rounded-2xl p-8 card-shadow card-shadow-hover transition-all duration-300">
+                        <div class="w-12 h-12 bg-gradient-to-br from-teal-500 to-teal-600 rounded-xl flex items-center justify-center mb-6 shadow-lg shadow-teal-500/20">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Multi-Outlet Support</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            Kelola beberapa cabang dari satu dashboard. Transfer stok antar outlet, lihat performa tiap cabang, laporan terpusat.
+                        </p>
+                    </div>
+
+                    
+                    <div class="bg-white rounded-2xl p-8 card-shadow card-shadow-hover transition-all duration-300">
+                        <div class="w-12 h-12 bg-gradient-to-br from-amber-500 to-amber-600 rounded-xl flex items-center justify-center mb-6 shadow-lg shadow-amber-500/20">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Laporan Lengkap</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            Analisis penjualan, produk terlaris, performa optometris, cash flow. Export PDF/Excel untuk laporan bulanan.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section (DESIRE - Social Proof) -->
+        <section class="py-16 bg-gradient-to-r from-teal-600 to-teal-700">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                    <div>
+                        <div class="text-4xl md:text-5xl font-extrabold text-white mb-2">500+</div>
+                        <div class="text-teal-100 font-medium">Toko Optik</div>
+                    </div>
+                    <div>
+                        <div class="text-4xl md:text-5xl font-extrabold text-white mb-2">50K+</div>
+                        <div class="text-teal-100 font-medium">Transaksi/Bulan</div>
+                    </div>
+                    <div>
+                        <div class="text-4xl md:text-5xl font-extrabold text-white mb-2">99.9%</div>
+                        <div class="text-teal-100 font-medium">Uptime</div>
+                    </div>
+                    <div>
+                        <div class="text-4xl md:text-5xl font-extrabold text-white mb-2">24/7</div>
+                        <div class="text-teal-100 font-medium">Support</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section (DESIRE) -->
+        <section id="pricing" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
+                        Harga <span class="gradient-text">Transparan</span>
+                    </h2>
+                    <p class="text-lg text-slate-600 max-w-2xl mx-auto">
+                        Pilih paket yang sesuai dengan skala bisnis Anda. Upgrade atau downgrade kapan saja.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                    
+                    <div class="bg-white rounded-2xl p-8 card-shadow border border-slate-200">
+                        <div class="mb-6">
+                            <h3 class="text-2xl font-bold text-slate-900 mb-2">Starter</h3>
+                            <p class="text-slate-600 text-sm">Untuk optik tunggal yang baru berkembang</p>
+                        </div>
+                        <div class="mb-8">
+                            <span class="text-5xl font-extrabold text-slate-900">Rp 99k</span>
+                            <span class="text-slate-600">/bulan</span>
+                        </div>
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-center gap-3 text-slate-700">
+                                <svg class="w-5 h-5 text-teal-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                                1 Outlet
+                            </li>
+                            <li class="flex items-center gap-3 text-slate-700">
+                                <svg class="w-5 h-5 text-teal-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                                POS & Resep Digital
+                            </li>
+                            <li class="flex items-center gap-3 text-slate-700">
+                                <svg class="w-5 h-5 text-teal-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                                Matriks Lensa Dasar
+                            </li>
+                            <li class="flex items-center gap-3 text-slate-700">
+                                <svg class="w-5 h-5 text-teal-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                                Laporan Bulanan
+                            </li>
+                        </ul>
+                        <a href="/register?plan=starter" class="block w-full py-4 text-center bg-slate-100 text-slate-900 font-bold rounded-xl hover:bg-slate-200 transition-all">
+                            Pilih Starter
+                        </a>
+                    </div>
+
+                    
+                    <div class="bg-slate-900 rounded-2xl p-8 card-shadow border-2 border-teal-500 relative transform md:-translate-y-4">
+                        <div class="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 bg-gradient-to-r from-teal-500 to-teal-600 text-white text-sm font-bold rounded-full">
+                            PALING POPULER
+                        </div>
+                        <div class="mb-6">
+                            <h3 class="text-2xl font-bold text-white mb-2">Pro</h3>
+                            <p class="text-slate-400 text-sm">Untuk optik dengan beberapa cabang</p>
+                        </div>
+                        <div class="mb-8">
+                            <span class="text-5xl font-extrabold text-white">Rp 149k</span>
+                            <span class="text-slate-400">/bulan</span>
+                        </div>
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-center gap-3 text-white">
+                                <svg class="w-5 h-5 text-teal-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                                Hingga 5 Outlet
+                            </li>
+                            <li class="flex items-center gap-3 text-white">
+                                <svg class="w-5 h-5 text-teal-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                                Semua Fitur Starter
+                            </li>
+                            <li class="flex items-center gap-3 text-white">
+                                <svg class="w-5 h-5 text-teal-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                                Status Lab Real-time
+                            </li>
+                            <li class="flex items-center gap-3 text-white">
+                                <svg class="w-5 h-5 text-teal-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                                Transfer Stok Antar Outlet
+                            </li>
+                            <li class="flex items-center gap-3 text-white">
+                                <svg class="w-5 h-5 text-teal-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                                WhatsApp Support
+                            </li>
+                        </ul>
+                        <a href="/register?plan=pro" class="block w-full py-4 text-center btn-primary text-white font-bold rounded-xl">
+                            Pilih Pro
+                        </a>
+                    </div>
+
+                    
+                    <div class="bg-white rounded-2xl p-8 card-shadow border border-slate-200">
+                        <div class="mb-6">
+                            <h3 class="text-2xl font-bold text-slate-900 mb-2">Enterprise</h3>
+                            <p class="text-slate-600 text-sm">Untuk jaringan optik besar</p>
+                        </div>
+                        <div class="mb-8">
+                            <span class="text-5xl font-extrabold text-slate-900">Custom</span>
+                        </div>
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-center gap-3 text-slate-700">
+                                <svg class="w-5 h-5 text-teal-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                                Unlimited Outlet
+                            </li>
+                            <li class="flex items-center gap-3 text-slate-700">
+                                <svg class="w-5 h-5 text-teal-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                                Semua Fitur Pro
+                            </li>
+                            <li class="flex items-center gap-3 text-slate-700">
+                                <svg class="w-5 h-5 text-teal-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                                Custom Integration
+                            </li>
+                            <li class="flex items-center gap-3 text-slate-700">
+                                <svg class="w-5 h-5 text-teal-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                                Dedicated Account Manager
+                            </li>
+                        </ul>
+                        <a href="/contact" class="block w-full py-4 text-center bg-slate-100 text-slate-900 font-bold rounded-xl hover:bg-slate-200 transition-all">
+                            Hubungi Sales
+                        </a>
+                    </div>
+                </div>
+
+                <div class="mt-16 text-center">
+                    <div class="inline-flex items-center gap-3 px-6 py-4 bg-teal-50 rounded-2xl border border-teal-100">
+                        <svg class="w-8 h-8 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                        <div class="text-left">
+                            <div class="font-bold text-slate-900">Garansi 30 Hari Uang Kembali</div>
+                            <div class="text-sm text-slate-600">Tidak puas? Kami kembalikan 100% pembayaran Anda</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section (ACTION) -->
+        <section class="py-20 bg-gradient-to-br from-slate-900 to-slate-800">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-6">
+                    Siap Tingkatkan Bisnis Optik Anda?
+                </h2>
+                <p class="text-lg text-slate-300 mb-10 max-w-2xl mx-auto">
+                    Bergabung dengan 500+ toko optik yang sudah beralih ke OpticFlow. Mulai gratis 14 hari.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="/register" class="btn-primary w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 text-white font-bold text-lg rounded-xl">
+                        Mulai Gratis Sekarang
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                        </svg>
+                    </a>
+                    <a href="/contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 text-white font-bold text-lg rounded-xl backdrop-blur-sm border border-white/20 hover:bg-white/20 transition-all">
+                        Jadwalkan Demo
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        
+        <footer class="bg-slate-900 border-t border-slate-800 py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 bg-gradient-to-br from-teal-500 to-teal-600 rounded-lg flex items-center justify-center">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                            </svg>
+                        </div>
+                        <span class="text-lg font-bold text-white">OpticFlow</span>
+                    </div>
+                    <p class="text-slate-400 text-sm">
+                        &copy; 2026 OpticFlow. Made with ❤️ in Indonesia
+                    </p>
+                </div>
+            </div>
+        </footer>
+    </body>
+</html>

@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>OptiFlow POS - Dashboard Kasir</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+        <script src="https://unpkg.com/lucide@latest"></script>
+        <script>
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            sans: ["Plus Jakarta Sans", "sans-serif"],
+                        },
+                        colors: {
+                            teal: {
+                                50: "#f0fdfa",
+                                100: "#ccfbf1",
+                                500: "#14b8a6",
+                                600: "#0d9488",
+                                700: "#0f766e",
+                                900: "#134e4a",
+                            },
+                            navy: { 800: "#1e293b", 900: "#0f172a" },
+                        },
+                    },
+                },
+            };
+        </script>
+        <style>
+            /* Sembunyikan scrollbar bawaan agar aplikasi terasa seperti native app */
+            ::-webkit-scrollbar {
+                width: 6px;
+                height: 6px;
+            }
+            ::-webkit-scrollbar-track {
+                background: transparent;
+            }
+            ::-webkit-scrollbar-thumb {
+                background: #cbd5e1;
+                border-radius: 10px;
+            }
+            ::-webkit-scrollbar-thumb:hover {
+                background: #94a3b8;
+            }
+            input[type="number"]::-webkit-inner-spin-button,
+            input[type="number"]::-webkit-outer-spin-button {
+                -webkit-appearance: none;
+                margin: 0;
+            }
+        </style>
+    </head>
+    <body
+        class="bg-slate-50 text-slate-800 font-sans h-screen flex overflow-hidden antialiased selection:bg-teal-100 selection:text-teal-900"
+    >
+        <aside
+            class="w-20 md:w-64 bg-white border-r border-slate-200 flex flex-col justify-between shadow-[2px_0_10px_rgba(0,0,0,0.02)] z-10"
+        >
+            <div>
+                <div
+                    class="h-16 flex items-center justify-center md:justify-start md:px-6 border-b border-slate-100"
+                >
+                    <div
+                        class="w-8 h-8 bg-gradient-to-br from-teal-500 to-teal-600 rounded-lg flex items-center justify-center text-white shadow-md shadow-teal-500/20"
+                    >
+                        <i data-lucide="scan-eye" class="w-5 h-5"></i>
+                    </div>
+                    <span
+                        class="font-bold text-xl text-navy-900 ml-3 hidden md:block tracking-tight"
+                        >OptiFlow</span
+                    >
+                </div>
+
+                <nav class="p-3 space-y-1 mt-4">
+                    <a
+                        href="#"
+                        class="flex items-center gap-3 px-3 py-3 rounded-xl bg-teal-50 text-teal-700 font-semibold group"
+                    >
+                        <i
+                            data-lucide="monitor"
+                            class="w-5 h-5 group-hover:scale-110 transition-transform"
+                        ></i>
+                        <span class="hidden md:block text-sm">Kasir (POS)</span>
+                    </a>
+                    <a
+                        href="#"
+                        class="flex items-center gap-3 px-3 py-3 rounded-xl text-slate-500 hover:bg-slate-50 hover:text-slate-900 font-medium transition group"
+                    >
+                        <i
+                            data-lucide="users"
+                            class="w-5 h-5 group-hover:text-teal-600 transition-colors"
+                        ></i>
+                        <span class="hidden md:block text-sm">Data Pasien</span>
+                    </a>
+                    <a
+                        href="#"
+                        class="flex items-center gap-3 px-3 py-3 rounded-xl text-slate-500 hover:bg-slate-50 hover:text-slate-900 font-medium transition group"
+                    >
+                        <i
+                            data-lucide="layout-grid"
+                            class="w-5 h-5 group-hover:text-teal-600 transition-colors"
+                        ></i>
+                        <span class="hidden md:block text-sm">Stok Lensa</span>
+                    </a>
+                    <a
+                        href="#"
+                        class="flex items-center gap-3 px-3 py-3 rounded-xl text-slate-500 hover:bg-slate-50 hover:text-slate-900 font-medium transition group"
+                    >
+                        <i
+                            data-lucide="list-todo"
+                            class="w-5 h-5 group-hover:text-teal-600 transition-colors"
+                        ></i>
+                        <span class="hidden md:block text-sm">Pesanan Lab</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="p-4 border-t border-slate-100">
+                <div
+                    class="flex items-center gap-3 cursor-pointer hover:bg-slate-50 p-2 rounded-lg transition"
+                >
+                    <div
+                        class="w-9 h-9 rounded-full bg-slate-200 flex items-center justify-center text-slate-600 font-bold border border-slate-300"
+                    >
+                        R
+                    </div>
+                    <div class="hidden md:block flex-1">
+                        <p class="text-sm font-bold text-navy-900 leading-none">
+                            Risa Amelia
+                        </p>
+                        <p class="text-xs text-slate-500 mt-1">Kasir Pagi</p>
+                    </div>
+                    <i
+                        data-lucide="log-out"
+                        class="w-4 h-4 text-slate-400 hidden md:block hover:text-red-500 transition"
+                    ></i>
+                </div>
+            </div>
+        </aside>
+
+        <main class="flex-1 flex flex-col h-full overflow-y-auto">
+            <header
+                class="h-16 bg-white/80 backdrop-blur-sm border-b border-slate-200 flex items-center justify-between px-6 sticky top-0 z-10"
+            >
+                <h1 class="text-lg font-bold text-navy-900">Transaksi Baru</h1>
+                <div
+                    class="flex items-center gap-4 text-sm text-slate-500 font-medium"
+                >
+                    <div class="flex items-center gap-1.5">
+                        <i data-lucide="clock" class="w-4 h-4"></i> 16:45 WITA
+                    </div>
+                    <div
+                        class="px-2.5 py-1 bg-amber-50 text-amber-700 border border-amber-200 rounded-md text-xs font-bold"
+                    >
+                        INV-092
+                    </div>
+                </div>
+            </header>
+
+            <div class="p-6 space-y-6 max-w-4xl">
+                <div
+                    class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5"
+                >
+                    <div class="flex items-center justify-between mb-4">
+                        <h2
+                            class="text-sm font-bold text-navy-900 uppercase tracking-wide flex items-center gap-2"
+                        >
+                            <i
+                                data-lucide="user"
+                                class="w-4 h-4 text-teal-600"
+                            ></i>
+                            Data Pasien
+                        </h2>
+                        <button
+                            class="text-xs font-semibold text-teal-600 hover:text-teal-700 bg-teal-50 px-3 py-1 rounded-full"
+                        >
+                            Pilih Pasien Lain
+                        </button>
+                    </div>
+                    <div
+                        class="flex items-center gap-4 p-3 border border-teal-100 bg-teal-50/30 rounded-xl"
+                    >
+                        <div
+                            class="w-10 h-10 bg-teal-100 text-teal-700 rounded-full flex items-center justify-center font-bold"
+                        >
+                            BS
+                        </div>
+                        <div>
+                            <p class="font-bold text-navy-900">Budi Santoso</p>
+                            <p class="text-xs text-slate-500">
+                                0812-3456-7890 • Member sejak 2024
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5"
+                >
+                    <div class="flex items-center justify-between mb-4">
+                        <h2
+                            class="text-sm font-bold text-navy-900 uppercase tracking-wide flex items-center gap-2"
+                        >
+                            <i
+                                data-lucide="clipboard-list"
+                                class="w-4 h-4 text-teal-600"
+                            ></i>
+                            Ukuran Resep (RX)
+                        </h2>
+                        <span
+                            class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded border border-slate-200 font-mono"
+                            >PD: 62</span
+                        >
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="space-y-3">
+                            <div
+                                class="bg-slate-100 px-3 py-1.5 rounded-md font-bold text-xs text-slate-700 flex justify-between"
+                            >
+                                <span>R (OD) Kanan</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2">
+                                <div>
+                                    <label
+                                        class="text-[10px] font-bold text-slate-500 uppercase"
+                                        >SPH</label
+                                    >
+                                    <input
+                                        type="number"
+                                        step="0.25"
+                                        value="-1.50"
+                                        class="w-full mt-1 px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm font-mono text-center focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 focus:bg-white outline-none transition"
+                                    />
+                                </div>
+                                <div>
+                                    <label
+                                        class="text-[10px] font-bold text-slate-500 uppercase"
+                                        >CYL</label
+                                    >
+                                    <input
+                                        type="number"
+                                        step="0.25"
+                                        value="-0.50"
+                                        class="w-full mt-1 px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm font-mono text-center focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 focus:bg-white outline-none transition"
+                                    />
+                                </div>
+                                <div>
+                                    <label
+                                        class="text-[10px] font-bold text-slate-500 uppercase"
+                                        >AXIS</label
+                                    >
+                                    <input
+                                        type="number"
+                                        value="180"
+                                        class="w-full mt-1 px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm font-mono text-center focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 focus:bg-white outline-none transition"
+                                    />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3">
+                            <div
+                                class="bg-slate-100 px-3 py-1.5 rounded-md font-bold text-xs text-slate-700 flex justify-between"
+                            >
+                                <span>L (OS) Kiri</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2">
+                                <div>
+                                    <label
+                                        class="text-[10px] font-bold text-slate-500 uppercase"
+                                        >SPH</label
+                                    >
+                                    <input
+                                        type="number"
+                                        step="0.25"
+                                        value="-1.25"
+                                        class="w-full mt-1 px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm font-mono text-center focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 focus:bg-white outline-none transition"
+                                    />
+                                </div>
+                                <div>
+                                    <label
+                                        class="text-[10px] font-bold text-slate-500 uppercase"
+                                        >CYL</label
+                                    >
+                                    <input
+                                        type="number"
+                                        step="0.25"
+                                        value="-0.50"
+                                        class="w-full mt-1 px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm font-mono text-center focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 focus:bg-white outline-none transition"
+                                    />
+                                </div>
+                                <div>
+                                    <label
+                                        class="text-[10px] font-bold text-slate-500 uppercase"
+                                        >AXIS</label
+                                    >
+                                    <input
+                                        type="number"
+                                        value="175"
+                                        class="w-full mt-1 px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm font-mono text-center focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 focus:bg-white outline-none transition"
+                                    />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex-1"
+                >
+                    <div
+                        class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4"
+                    >
+                        <h2
+                            class="text-sm font-bold text-navy-900 uppercase tracking-wide flex items-center gap-2"
+                        >
+                            <i
+                                data-lucide="shopping-bag"
+                                class="w-4 h-4 text-teal-600"
+                            ></i>
+                            Frame & Lensa
+                        </h2>
+                        <div class="relative w-full sm:w-64">
+                            <i
+                                data-lucide="barcode"
+                                class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400"
+                            ></i>
+                            <input
+                                type="text"
+                                placeholder="Scan atau cari nama..."
+                                class="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:bg-white focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 outline-none transition"
+                            />
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div
+                            class="flex items-center justify-between p-3 border border-slate-100 rounded-xl hover:border-teal-200 transition group cursor-pointer"
+                        >
+                            <div class="flex items-center gap-3">
+                                <div
+                                    class="w-12 h-12 bg-slate-100 rounded-lg flex items-center justify-center"
+                                >
+                                    <i
+                                        data-lucide="glasses"
+                                        class="w-6 h-6 text-slate-400"
+                                    ></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-navy-900 text-sm">
+                                        Frame Ray-Ban Clubmaster
+                                    </h3>
+                                    <p class="text-xs text-slate-500">
+                                        Hitam Gold • Size M
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="font-bold text-navy-900 text-sm">
+                                    Rp 1.200.000
+                                </p>
+                                <button
+                                    class="text-xs text-red-500 hover:underline opacity-0 group-hover:opacity-100 transition"
+                                >
+                                    Hapus
+                                </button>
+                            </div>
+                        </div>
+
+                        <div
+                            class="flex items-center justify-between p-3 border border-slate-100 rounded-xl hover:border-teal-200 transition group cursor-pointer"
+                        >
+                            <div class="flex items-center gap-3">
+                                <div
+                                    class="w-12 h-12 bg-teal-50 rounded-lg flex items-center justify-center border border-teal-100"
+                                >
+                                    <i
+                                        data-lucide="aperture"
+                                        class="w-6 h-6 text-teal-500"
+                                    ></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-navy-900 text-sm">
+                                        Lensa Photochromic Hoya 1.56
+                                    </h3>
+                                    <p class="text-xs text-slate-500">
+                                        Anti-Radiasi • Sesuai Resep (R/L)
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="font-bold text-navy-900 text-sm">
+                                    Rp 650.000
+                                </p>
+                                <button
+                                    class="text-xs text-red-500 hover:underline opacity-0 group-hover:opacity-100 transition"
+                                >
+                                    Hapus
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <aside
+            class="w-80 md:w-96 bg-white border-l border-slate-200 shadow-[-4px_0_15px_rgba(0,0,0,0.02)] flex flex-col z-20"
+        >
+            <div
+                class="h-16 flex items-center border-b border-slate-200 bg-slate-50"
+            >
+                <div
+                    class="w-full h-full flex items-center justify-center font-bold text-teal-700 bg-white border-b-2 border-teal-600"
+                >
+                    Tagihan
+                </div>
+            </div>
+
+            <div class="flex-1 overflow-y-auto p-6 flex flex-col gap-6">
+                <div class="space-y-3">
+                    <div class="flex justify-between text-sm text-slate-600">
+                        <span>Subtotal (2 Item)</span>
+                        <span class="font-medium">Rp 1.850.000</span>
+                    </div>
+                    <div class="flex justify-between text-sm text-slate-600">
+                        <span>Diskon Manual</span>
+                        <span
+                            class="font-medium text-red-500 cursor-pointer border-b border-dashed border-red-300"
+                            >- Rp 50.000</span
+                        >
+                    </div>
+                    <hr class="border-slate-200" />
+                    <div class="flex justify-between items-end">
+                        <span class="text-sm font-bold text-navy-900"
+                            >Total Harga</span
+                        >
+                        <span
+                            class="text-2xl font-extrabold text-teal-600 tracking-tight"
+                            >Rp 1.800.000</span
+                        >
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+                    <h3
+                        class="text-xs font-bold text-slate-500 uppercase tracking-wide mb-3"
+                    >
+                        Tipe Pembayaran
+                    </h3>
+
+                    <div class="flex p-1 bg-slate-200/70 rounded-lg mb-4">
+                        <button
+                            class="flex-1 py-1.5 text-sm font-semibold rounded-md bg-white text-navy-900 shadow-sm transition"
+                        >
+                            DP (Sebagian)
+                        </button>
+                        <button
+                            class="flex-1 py-1.5 text-sm font-semibold rounded-md text-slate-500 hover:text-slate-700 transition"
+                        >
+                            Lunas
+                        </button>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div>
+                            <label
+                                class="text-xs font-bold text-slate-700 mb-1 block"
+                                >Uang Muka (DP) Dibayar</label
+                            >
+                            <div class="relative">
+                                <span
+                                    class="absolute left-3 top-1/2 -translate-y-1/2 text-sm font-bold text-slate-400"
+                                    >Rp</span
+                                >
+                                <input
+                                    type="number"
+                                    value="1000000"
+                                    class="w-full pl-10 pr-3 py-2.5 bg-white border border-slate-300 rounded-lg font-bold text-navy-900 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 outline-none transition"
+                                />
+                            </div>
+                        </div>
+
+                        <div
+                            class="flex justify-between items-center p-3 bg-amber-50 border border-amber-200 rounded-lg"
+                        >
+                            <span class="text-sm font-semibold text-amber-800"
+                                >Sisa Tagihan</span
+                            >
+                            <span class="font-bold text-amber-700"
+                                >Rp 800.000</span
+                            >
+                        </div>
+
+                        <div>
+                            <label
+                                class="text-xs font-bold text-slate-700 mb-2 block"
+                                >Metode DP</label
+                            >
+                            <div class="grid grid-cols-3 gap-2">
+                                <button
+                                    class="py-2 border border-slate-200 bg-white rounded-lg text-xs font-semibold text-slate-600 hover:border-teal-500 hover:text-teal-600 transition"
+                                >
+                                    Tunai
+                                </button>
+                                <button
+                                    class="py-2 border-2 border-teal-500 bg-teal-50 rounded-lg text-xs font-bold text-teal-700 transition"
+                                >
+                                    QRIS
+                                </button>
+                                <button
+                                    class="py-2 border border-slate-200 bg-white rounded-lg text-xs font-semibold text-slate-600 hover:border-teal-500 hover:text-teal-600 transition"
+                                >
+                                    BCA
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label
+                        class="text-xs font-bold text-slate-500 uppercase tracking-wide block mb-1"
+                        >Catatan Lab / Kasir</label
+                    >
+                    <textarea
+                        rows="2"
+                        placeholder="Cth: Lensa difaset tipis ya..."
+                        class="w-full p-3 bg-white border border-slate-200 rounded-lg text-sm focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 outline-none transition resize-none"
+                    ></textarea>
+                </div>
+            </div>
+
+            <div
+                class="p-4 border-t border-slate-200 bg-white grid grid-cols-4 gap-3"
+            >
+                <button
+                    class="col-span-1 py-4 flex flex-col items-center justify-center bg-slate-100 hover:bg-slate-200 rounded-xl text-slate-600 transition"
+                >
+                    <i data-lucide="printer" class="w-5 h-5 mb-1"></i>
+                    <span class="text-[10px] font-bold">Struk</span>
+                </button>
+                <button
+                    class="col-span-3 py-4 bg-teal-600 hover:bg-teal-700 text-white rounded-xl font-bold text-lg shadow-lg shadow-teal-500/30 transition flex justify-center items-center gap-2"
+                >
+                    Simpan & Masuk Lab
+                    <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </aside>
+
+        <script>
+            lucide.createIcons();
+        </script>
+    </body>
+</html>
